@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WOODENILLA — wooden marble run simulator</title>
+<link rel="stylesheet" href="css/woodenilla.css">
+</head>
+<body>
+<header id="bar">
+  <div class="brand">WOODENILLA <span id="ver"></span></div>
+  <div class="grp">
+    <button id="btnRun" class="on" title="Run / pause the simulation (Space)">❚❚ Pause</button>
+    <select id="speedSel" title="Simulation speed">
+      <option value="1">Speed 1×</option><option value="0.5">Slow ½×</option><option value="0.25">Slow ¼×</option><option value="0.1">Slow 1/10×</option>
+    </select>
+    <button id="btnFeed" class="on" title="Marble feeders on/off (F)">Feeders</button>
+    <button id="btnClear" title="Remove all marbles (C)">Clear marbles</button>
+    <button id="btnReset" title="Remove marbles and reset the alternating blocks">Reset</button>
+  </div>
+  <div class="grp">
+    <button id="btnUndo" title="Undo (Ctrl+Z)">↶ Undo</button>
+    <button id="btnRedo" title="Redo (Ctrl+Y)">↷ Redo</button>
+    <button id="btnNew" title="New empty track">New</button>
+    <button id="btnDemo" title="Load the demo track">Demo</button>
+    <button id="btnSave" title="Save the track as a JSON file">Save</button>
+    <button id="btnLoad" title="Load a track JSON file">Load</button>
+    <input type="file" id="fileIn" accept=".json,application/json" hidden>
+  </div>
+  <div class="grp">
+    <button id="btnXray" title="See through the wood (X)">X-ray</button>
+    <button id="btnSound" title="Sound on/off">🔊 Sound</button>
+    <button id="btnCam" title="Reset the camera (Home)">Camera</button>
+    <select id="qualSel" title="Graphics quality">
+      <option value="high">Quality: high</option><option value="low">Quality: low</option>
+    </select>
+    <select id="sizeSel" title="Base plate size">
+      <option value="8">Plate 8×8</option><option value="12">Plate 12×12</option><option value="16">Plate 16×16</option><option value="20">Plate 20×20</option>
+    </select>
+    <button id="btnHelp" title="Help (H)">? Help</button>
+  </div>
+</header>
+<aside id="palette"></aside>
+<main id="view">
+  <div id="status"><span id="hint"></span><span id="stats"></span></div>
+  <div id="help">
+    <div class="box">
+      <h2>WOODENILLA — controls</h2>
+      <table>
+        <tr><td>Left click</td><td>place the selected piece on top of a tower (click a block side to build next to it)</td></tr>
+        <tr><td>R</td><td>rotate the piece before placing · flip the bend of a curved rail</td></tr>
+        <tr><td>Right click</td><td>remove a piece (the pieces above drop down)</td></tr>
+        <tr><td>Ctrl + click</td><td>rotate a placed piece · flip a placed curved rail</td></tr>
+        <tr><td>Rails</td><td>click the start tower, then a <i>lower</i> end tower; the rail follows tower heights</td></tr>
+        <tr><td>Marble tool (M)</td><td>click: drop a marble · Shift+click: add/remove an automatic feeder</td></tr>
+        <tr><td>Right drag</td><td>orbit the camera · Shift+right drag or middle drag: pan · wheel: zoom</td></tr>
+        <tr><td>Arrows / Home</td><td>orbit · reset the camera</td></tr>
+        <tr><td>Space</td><td>run / pause</td></tr>
+        <tr><td>F · C · X</td><td>feeders on/off · clear marbles · X-ray</td></tr>
+        <tr><td>1 … 9</td><td>quick select tools</td></tr>
+        <tr><td>Ctrl+Z / Ctrl+Y</td><td>undo / redo</td></tr>
+      </table>
+      <p>The track is saved automatically in this browser. Use Save/Load to keep copies as files.</p>
+      <p class="dim">Click anywhere to close.</p>
+    </div>
+  </div>
+</main>
+<script src="js/lib/three.min.js"></script>
+<script src="js/pieces.js"></script>
+<script src="js/physics.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/render.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
